@@ -1,6 +1,68 @@
 import { useState } from "react"
 
 export const Home = () => {
+    
+     const [search, setSearch] = useState("");
+  const [type, setType] = useState("All Types");
+  const [language, setLanguage] = useState("All Languages");
+  const [label, setLabel] = useState("All Labels");
+  const [sort, setSort] = useState("Stars");
+
+  const [savedCount] = useState(0);
+
+  const suggestions = [
+    "react good first issue",
+    "python cli",
+    "rust beginner",
+    "open source docs",
+  ];
+
+  const handleSearch = (e) => {
+    e.preventDefault();
+
+    console.log({ search, type, language, label, sort });
+  };
+
+  const filters = [
+    {
+      value: type,
+      setter: setType,
+      options: ["All Types", "Repositories", "Issues", "Developers"],
+    },
+    {
+      value: language,
+      setter: setLanguage,
+      options: [
+        "All Languages", "JavaScript", "TypeScript",
+        "Python", "Java", "C++", "Go", "Rust",
+      ],
+    },
+    {
+      value: label,
+      setter: setLabel,
+      options: [
+        "All Labels", "good first issue", "help wanted",
+        "bug", "documentation", "beginner",
+      ],
+    },
+    {
+      value: sort,
+      setter: setSort,
+      options: ["Stars", "Recently Updated", "Most Forks", "Best Match"],
+    },
+  ];
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
     return(
         <div className="min-h-screen w-full text-white px-5 sm:px-8 lg:px-16">
          <nav className="max-w-[1350px] mx-auto flex items-center justify-between pt-7 pb-3">
